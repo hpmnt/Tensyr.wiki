@@ -6,6 +6,10 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.7.1
+- **Server health has its own tab**: the switch at the top is now **Live · Server · Scoreboard**. The Server tab shows the machine's health, the cooling and power panel, and charts of CPU and memory, temperatures, server power, network and disk activity; on the Overview, a card per machine.
+- **Live** is back to GPUs and models only. Alerts still show on every tab.
+
 ### 0.7.0
 - **Server health** for each machine: CPU use and load, memory, every disk, disk and network traffic, CPU temperature and uptime from **node_exporter**.
 - **Cooling and power from the server itself**, for any make: inlet and exhaust air, every fan, the power supplies and whole-server power, through the **IPMI exporter** or straight from the management controller over **Redfish** (Dell iDRAC, HPE iLO, Lenovo XClarity, Supermicro, Cisco and others). See [Connecting servers](Connecting-Servers#cooling-and-power-the-servers-management-controller-any-make).

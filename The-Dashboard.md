@@ -46,7 +46,7 @@ The temperature gauge is teal when cool, orange from 70 °C, and **red only whil
 
 ### Server health
 
-With node_exporter and hardware sensors set up (see [Connecting servers](Connecting-Servers#server-health-node_exporter-cpu-memory-disks-network)), each machine shows its **Server health**:
+With node_exporter and hardware sensors set up (see [Connecting servers](Connecting-Servers#server-health-node_exporter-cpu-memory-disks-network)), switch to **Server** at the top (**Live · Server · Scoreboard**) to see the machine's health. On the Overview, the Server tab shows a card per machine.
 
 ![Server health and cooling](images/server-health.png)
 
@@ -61,7 +61,9 @@ With node_exporter and hardware sensors set up (see [Connecting servers](Connect
 | **Server power** | The whole server's draw, as the power supplies measure it |
 | **Fans / power supplies** | Each fan's speed and each power supply's state and watts; a failed one turns red |
 
-The charts **CPU and memory** and **Server temperatures** show the same over time.
+Below them, charts show **CPU and memory**, **temperatures**, **server power**, **network** and **disk activity** over time.
+
+![The Server tab on the Overview](images/server-overview.png)
 
 ### Model cards
 

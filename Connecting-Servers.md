@@ -18,6 +18,8 @@ Both are optional: a machine without a GPU exporter shows its models only, and a
 | **Ollama** | Ollama | `http://host:11434` | Models loaded in memory, their VRAM, size and quantization, response time |
 | **OpenAI-compatible** (LM Studio, LocalAI, …) | OpenAI-compatible | `http://host:1234/v1` | The models it serves, response time |
 | **NVIDIA dcgm-exporter** | (machine's GPU exporter) | `http://host:9400/metrics` | Every GPU stat and hardware error |
+| **node_exporter** | (machine's server health) | `http://host:9100/metrics` | CPU, memory, disks, network, CPU temperature, uptime |
+| **IPMI exporter** or **Redfish** | (machine's hardware sensors) | `http://host:9290/metrics` or `https://bmc-address` | Inlet / exhaust air, fans, power supplies, server power, hardware faults |
 
 **Auto-detect** tries the URL you typed, then the usual places (`/metrics`, Ollama's `/api/ps`, `/v1/models`), and remembers what it found. **Test connection** tells you which type it detected and offers to set it.
 
@@ -73,6 +75,49 @@ docker run -d --gpus all --restart unless-stopped --cap-add SYS_ADMIN \
   nvcr.io/nvidia/k8s/dcgm-exporter:latest -c 1000 -f /etc/dcgm-exporter/tensyr-counters.csv
 ```
 
+## Server health: node_exporter (CPU, memory, disks, network)
+
+Prometheus **node_exporter** reports the operating system. Run it once on each server:
+
+```bash
+docker run -d --net=host --pid=host --restart unless-stopped --name node-exporter \
+  -v "/:/host:ro,rslave" quay.io/prometheus/node-exporter:latest --path.rootfs=/host
+```
+
+In Tensyr, enter `http://<server>:9100/metrics` as the machine's **Server health** URL and press **Test server health**. It shows CPU use and load, memory, each disk, disk and network traffic, the CPU temperature (from the motherboard's sensors) and uptime.
+
+## Cooling and power: the server's management controller (any make)
+
+Inlet and exhaust air, fans, power supplies and whole-server power come from the server's **management controller** (BMC) — iDRAC on Dell, iLO on HPE, XClarity Controller on Lenovo, the BMC on Supermicro, Gigabyte and ASRock Rack, CIMC on Cisco. Choose one of two ways under **Hardware sensors**:
+
+### Redfish (no install on the server)
+
+Redfish is the standard web API every current controller speaks. Tensyr asks the controller directly.
+
+1. On the controller, create a **read-only** account for Tensyr:
+   - **Dell iDRAC:** iDRAC Settings › Users › add a user with role **Read Only**.
+   - **HPE iLO:** Administration › User Administration › new user with only the **Login** privilege.
+   - **Lenovo XClarity Controller:** BMC Configuration › User/LDAP › new user with the **Read-only** role.
+   - **Supermicro:** Configuration › Users › new user with privilege **User** (read-only).
+   - **Cisco CIMC:** Admin › User Management › new user with role **read-only**.
+2. In Tensyr, choose **Redfish**, enter `https://<controller-address>`, the user and password, and press **Test server health**.
+
+The password is stored encrypted with Windows (DPAPI) and only sent to the controller. Controllers almost always use self-signed certificates, so Tensyr **trusts the certificate it sees the first time** and checks it on every reading after; if it ever changes, readings stop with a warning. After you replace the controller's certificate yourself, press **Trust new certificate** in Settings.
+
+### IPMI exporter (runs on the server)
+
+The Prometheus **IPMI exporter** reads the controller from inside the server, so Tensyr needs no password. It works with any IPMI controller.
+
+```bash
+sudo modprobe ipmi_devintf ipmi_si
+docker run -d --restart unless-stopped --name ipmi-exporter --privileged --device /dev/ipmi0 \
+  -p 9290:9290 prometheuscommunity/ipmi-exporter:latest
+```
+
+In Tensyr, choose **IPMI exporter** and enter `http://<server>:9290/metrics`.
+
+Inlet and exhaust are found by the sensor names controllers use (*Inlet*, *Ambient*, *Intake*, *Exhaust*, *Outlet* …). Hardware sensors are read every 10 seconds; management controllers answer slowly, and that is plenty for temperatures and fans.
+
 ## vLLM
 
 vLLM serves its metrics on the **same port as its API**, at `/metrics` (not `/v1`, which is the chat API). Nothing to switch on. Each model you run on its own port is one model in Tensyr:
@@ -126,7 +171,7 @@ Tensyr reads the **model list** (`/v1/models`) and how quickly the server answer
 Allow your workstation to reach the ports — for example on Ubuntu with `ufw`:
 
 ```bash
-sudo ufw allow from <your-workstation-ip> to any port 8000,9400 proto tcp
+sudo ufw allow from <your-workstation-ip> to any port 8000,9100,9290,9400 proto tcp
 ```
 
 (add every model port you use).

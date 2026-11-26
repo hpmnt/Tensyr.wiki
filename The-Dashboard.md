@@ -44,6 +44,25 @@ The temperature gauge is teal when cool, orange from 70 °C, and **red only whil
 
 ![Model cards](images/models.png)
 
+### Server health
+
+With node_exporter and hardware sensors set up (see [Connecting servers](Connecting-Servers#server-health-node_exporter-cpu-memory-disks-network)), each machine shows its **Server health**:
+
+![Server health and cooling](images/server-health.png)
+
+| | |
+|---|---|
+| **CPU** | Use across all cores, the number of cores and the 1-minute load |
+| **Memory** | In use of the total (and swap, if any is used) |
+| **Disks** | How full each disk is, and read / write traffic |
+| **Network** | Receive ↓ and send ↑ traffic, and how long the server has been up |
+| **CPU temperature** | The hottest core |
+| **Inlet / exhaust air** | Air coming into and leaving the server. *Air warms by* is the difference: how much heat the cooling carries away. A rising inlet means the room is getting warm. |
+| **Server power** | The whole server's draw, as the power supplies measure it |
+| **Fans / power supplies** | Each fan's speed and each power supply's state and watts; a failed one turns red |
+
+The charts **CPU and memory** and **Server temperatures** show the same over time.
+
 ### Model cards
 
 One card per model, with the server type (vLLM, SGLang …) and, when it differs from your name, the model the server reports.

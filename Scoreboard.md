@@ -12,6 +12,7 @@ Each tile shows the **top value** of the stat — for latency, the **worst** —
 | **Load** | Most requests running at once, longest queue, fullest KV cache, most preemptions in 5 minutes |
 | **Latency (worst)** | Slowest time to first token, slowest gap between tokens, slowest whole request (all p95) |
 | **GPUs** | Hottest GPU, highest single-GPU power, highest total power, highest tensor-core activity |
+| **Server** | Highest CPU use, highest memory use, hottest CPU, warmest inlet air, highest server power |
 | **Uptime** | Longest stretch without any alert, last time a server couldn't be reached |
 
 ## Periods and reset

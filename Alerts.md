@@ -14,7 +14,12 @@ Alerts are checked in Tensyr's background process, so they fire — and show Win
 | Request queue | more than 10 requests waiting | warning |
 | KV cache | ≥ 95% full (risk of preemption) | warning |
 | Time to first token | p95 over 5 seconds | warning |
-| Server unreachable | a model server or GPU exporter fails about 3 readings in a row | critical |
+| CPU temperature | ≥ 90 °C | warning |
+| Memory | ≥ 95% in use | warning |
+| Disk | any disk ≥ 90% full | warning |
+| Inlet air | ≥ 35 °C — the room's cooling isn't keeping up | warning |
+| Server hardware fault | a failed fan, power supply or sensor reported by the management controller | critical |
+| Server unreachable | a model server, GPU exporter, node_exporter or the hardware sensors fail about 3 readings in a row | critical |
 
 - A condition must hold for **10 seconds** (you can change this) before it fires, and stay clear for **5 seconds** before it resolves, so brief spikes and flapping don't spam you. "Server unreachable" and hardware errors fire at once.
 - XID and ECC values stay on a GPU until it's reset, so Tensyr alerts when it **sees one change**, and keeps the alert up for **10 minutes** so it can't be missed. A value already there when Tensyr starts is noted, not alerted. A row-remapping failure means the GPU needs service; it stays up until the GPU is repaired.

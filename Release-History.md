@@ -6,6 +6,12 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.7.0
+- **Server health** for each machine: CPU use and load, memory, every disk, disk and network traffic, CPU temperature and uptime from **node_exporter**.
+- **Cooling and power from the server itself**, for any make: inlet and exhaust air, every fan, the power supplies and whole-server power, through the **IPMI exporter** or straight from the management controller over **Redfish** (Dell iDRAC, HPE iLO, Lenovo XClarity, Supermicro, Cisco and others). See [Connecting servers](Connecting-Servers#cooling-and-power-the-servers-management-controller-any-make).
+- **New alerts** (CPU temperature, memory, disk, inlet air, hardware faults), **new scoreboard records** (CPU, memory, CPU temperature, inlet air, server power), and CPU / memory / inlet on the Overview cards.
+- **Fixed: NVLink showed 0 GB/s.** The GPU exporter reports NVLink traffic in MB/s; Tensyr read it as bytes per second.
+
 ### 0.6.0
 - **Scoreboard**: switch any machine (or the Overview) from **Live** to **Scoreboard** to see the record for each stat — peak tok/s, the best single model, the longest queue, the fullest KV cache, the worst latency, the hottest GPU, the highest power, the longest stretch without an alert and more — with what set it and when. See [The scoreboard](Scoreboard).
 - Pick **Today**, **This week** or **All time**; **Reset** clears a board. A new record flashes when it's set.

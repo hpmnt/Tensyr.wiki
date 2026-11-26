@@ -6,6 +6,9 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.7.2
+- **Customize now works on the Server and Scoreboard tabs too**: show, hide and drag the server tiles, the cooling panel, each server chart, and every scoreboard section and record tile. **Reset to default** puts all tabs back.
+
 ### 0.7.1
 - **Server health has its own tab**: the switch at the top is now **Live · Server · Scoreboard**. The Server tab shows the machine's health, the cooling and power panel, and charts of CPU and memory, temperatures, server power, network and disk activity; on the Overview, a card per machine.
 - **Live** is back to GPUs and models only. Alerts still show on every tab.

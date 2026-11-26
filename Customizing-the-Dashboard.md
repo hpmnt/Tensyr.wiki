@@ -1,6 +1,6 @@
 # Customizing the dashboard
 
-Click **Customize** at the top of the window. A blue bar appears, and every tile, section and chart gets a bar of its own with a **⠿ handle** and an **eye** button.
+Click **Customize** at the top of the window. It works on every tab — **Live**, **Server** and **Scoreboard** — each with its own panels: on Server, the tiles, the cooling panel and each chart; on Scoreboard, each section and each record. A blue bar appears, and every tile, section and chart gets a bar of its own with a **⠿ handle** and an **eye** button.
 
 ![Customizing: every panel has a handle and an eye](images/customize.png)
 

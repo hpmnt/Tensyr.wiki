@@ -6,6 +6,9 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.7.6
+- A small release to check that updates install smoothly. Nothing else changed.
+
 ### 0.7.5
 - **Fixed: the update window opened behind Settings.** It now appears on top of every page and window, so **Check now** in Settings shows the download and countdown straight away.
 

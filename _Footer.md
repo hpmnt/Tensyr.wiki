@@ -1,0 +1,1 @@
+© 2026 Tensyr. All rights reserved. Tensyr is free software provided under its End User License Agreement. · [Download](https://github.com/hpmnt/Tensyr/releases/latest) · [Report a bug](https://github.com/hpmnt/Tensyr/issues)

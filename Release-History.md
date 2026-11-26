@@ -1,0 +1,39 @@
+Everything that changed in each version, newest first. Dates are when each version was built (2026).
+
+Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/Tensyr/releases). Earlier versions were private builds.
+
+---
+
+## November 26 — more servers, more metrics, your layout
+
+### 0.4.0
+- **Works with more LLM servers**: vLLM, SGLang, Hugging Face TGI, llama.cpp, Ollama and any OpenAI-compatible server (LM Studio, LocalAI …). Each model has a **Server type**; **Auto-detect** works it out from the URL, and **Test connection** says what it found. See [Connecting servers](Connecting-Servers).
+- **Customize the dashboard**: click **Customize** to show or hide any tile, card section or chart, and drag them into the order you want. **Compact GPU cards** fits many GPUs on one screen; **Reset to default** puts everything back. See [Customizing the dashboard](Customizing-the-Dashboard).
+- **New metrics**:
+  - per model: inter-token latency (ITL), time waiting in the queue, average prompt and output length, preemptions, speculative-decoding acceptance, response time;
+  - per GPU: tensor-core activity, PCIe traffic, and the reason a GPU is throttled;
+  - **efficiency** in tokens per joule, with kWh per million tokens, per machine and for the fleet;
+  - new charts for ITL, tensor activity, GPU temperature, prompt throughput, queue time and request lengths.
+- **Hardware error alerts**: a new XID error, an uncorrectable ECC memory error or a row-remapping failure raises a critical alert. Throttling now alerts only for heat, hardware slowdown or a power brake — *power cap* alone is normal at full load.
+- **New look**: cyan, teal, blue, steel and orange on the dark blue background. **Red now only means an alert**, whether warning or critical.
+- **Averages are right through outages**: time a server can't be reached is left out of the average tok/s instead of repeating the last value, and the first reading after it comes back (or after Tensyr starts) is no longer counted as zero. Machine totals no longer keep a stale value from a model that stopped answering.
+- **Updates like our other apps**: checks every hour and when the PC wakes, downloads in the background, then restarts into the new version after a 10-second countdown (or when you close Tensyr, if you choose **Later**). **What's new** shows after each update; click the version number to see it again.
+- **Built-in help**: press **F1** or click **?**.
+- **Settings › About & updates**: version, **Check now**, the online guide and **Report a problem**.
+- Upgrading keeps your machines, models, API keys and thresholds; models get the server type **Auto-detect**.
+
+## November 25 — machines, models and averages
+
+### 0.3.1
+- Generation and prompt tok/s show a time-weighted **average** over the last 5 minutes under the live number, on the machine tiles, every model card and the fleet tile.
+
+### 0.3.0
+- A **machine** has one GPU exporter and any number of **models**: the GPUs show once, with one card per model and charts with one line per model.
+- Optional **API key** per model, stored encrypted with Windows DPAPI and only sent to that model's URL.
+- Settings spots common URL mistakes and offers one-click fixes.
+
+### 0.2.0
+- An **Overview** of several servers, **alerts** with Windows notifications, and automatic updates.
+
+### 0.1.0
+- First version: a live GPU and vLLM dashboard for one inference server.

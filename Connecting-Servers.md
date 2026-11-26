@@ -1,0 +1,141 @@
+# Connecting servers
+
+Tensyr reads two kinds of servers:
+
+- one **GPU exporter** per machine — NVIDIA's **dcgm-exporter** — for GPU temperature, power, memory, utilization and hardware errors, shared by every model on that machine, and
+- one **model server** per model — vLLM, SGLang, TGI, llama.cpp, Ollama or any OpenAI-compatible server — for tokens per second, requests, latency and cache.
+
+Both are optional: a machine without a GPU exporter shows its models only, and a machine without models shows its GPUs only.
+
+## At a glance
+
+| Server | Server type | URL to enter | What Tensyr shows |
+|---|---|---|---|
+| **vLLM** | vLLM | `http://host:8000/metrics` | Everything: tok/s, requests, running/waiting, KV cache, preemptions, prefix hits, TTFT, ITL, E2E, queue time, prompt/output length, speculative decoding |
+| **SGLang** | SGLang | `http://host:30000/metrics` | tok/s, requests, running/waiting, KV cache, cache hits, TTFT, ITL, E2E, queue time |
+| **TGI** (Hugging Face Text Generation Inference) | TGI | `http://host:8080/metrics` | tok/s, requests, batch size, queue, ITL, E2E, queue time, prompt/output length |
+| **llama.cpp** (`llama-server`) | llama.cpp | `http://host:8080/metrics` | tok/s, busy and deferred requests, KV cache (older builds) |
+| **Ollama** | Ollama | `http://host:11434` | Models loaded in memory, their VRAM, size and quantization, response time |
+| **OpenAI-compatible** (LM Studio, LocalAI, …) | OpenAI-compatible | `http://host:1234/v1` | The models it serves, response time |
+| **NVIDIA dcgm-exporter** | (machine's GPU exporter) | `http://host:9400/metrics` | Every GPU stat and hardware error |
+
+**Auto-detect** tries the URL you typed, then the usual places (`/metrics`, Ollama's `/api/ps`, `/v1/models`), and remembers what it found. **Test connection** tells you which type it detected and offers to set it.
+
+Ollama and plain OpenAI-compatible servers don't publish token counters, so for them tok/s and latency show **n/a**. If you run vLLM, SGLang or TGI behind an OpenAI-compatible URL, point Tensyr at the server's `/metrics` page instead to get everything.
+
+## GPU stats: NVIDIA dcgm-exporter
+
+Run the exporter once on each GPU server (Docker shown; it needs the NVIDIA Container Toolkit). **Use `-c 1000`**: the exporter's default refresh is 30 seconds, which is not real time.
+
+```bash
+docker run -d --gpus all --restart unless-stopped --cap-add SYS_ADMIN \
+  -p 9400:9400 --name dcgm-exporter \
+  nvcr.io/nvidia/k8s/dcgm-exporter:latest -c 1000
+```
+
+In Tensyr, enter `http://<server>:9400/metrics` as the machine's **GPU exporter** and press **Test GPU**. It says how many GPUs it found, and whether profiling metrics are available.
+
+### Tensor activity, NVLink and PCIe (profiling metrics)
+
+These come from DCGM's profiling fields (`DCGM_FI_PROF_*`). Depending on the exporter version some are commented out in its built-in `default-counters.csv`; without them those fields show **n/a**. To enable everything Tensyr reads, save this as `tensyr-counters.csv` on the server:
+
+```csv
+# Format: DCGM field, Prometheus type, help text
+DCGM_FI_DEV_GPU_UTIL, gauge, GPU utilization (%).
+DCGM_FI_DEV_MEM_COPY_UTIL, gauge, Memory utilization (%).
+DCGM_FI_DEV_FB_USED, gauge, Framebuffer memory used (MiB).
+DCGM_FI_DEV_FB_FREE, gauge, Framebuffer memory free (MiB).
+DCGM_FI_DEV_GPU_TEMP, gauge, GPU temperature (C).
+DCGM_FI_DEV_MEMORY_TEMP, gauge, Memory temperature (C).
+DCGM_FI_DEV_POWER_USAGE, gauge, Power draw (W).
+DCGM_FI_DEV_POWER_MGMT_LIMIT, gauge, Power limit (W).
+DCGM_FI_DEV_SM_CLOCK, gauge, SM clock (MHz).
+DCGM_FI_DEV_MEM_CLOCK, gauge, Memory clock (MHz).
+DCGM_FI_DEV_CLOCK_THROTTLE_REASONS, gauge, Clock throttle reasons (bitmask).
+DCGM_FI_DEV_XID_ERRORS, gauge, Last XID error code.
+DCGM_FI_DEV_ECC_DBE_VOL_TOTAL, counter, Uncorrectable ECC errors since boot.
+DCGM_FI_DEV_ROW_REMAP_FAILURE, gauge, Row remapping failure.
+DCGM_FI_PROF_PIPE_TENSOR_ACTIVE, gauge, Ratio of cycles the tensor pipe is active.
+DCGM_FI_PROF_SM_ACTIVE, gauge, Ratio of cycles an SM has a warp assigned.
+DCGM_FI_PROF_DRAM_ACTIVE, gauge, Ratio of cycles the memory interface is active.
+DCGM_FI_PROF_PCIE_TX_BYTES, gauge, PCIe bytes transmitted per second.
+DCGM_FI_PROF_PCIE_RX_BYTES, gauge, PCIe bytes received per second.
+DCGM_FI_PROF_NVLINK_TX_BYTES, gauge, NVLink bytes transmitted per second.
+DCGM_FI_PROF_NVLINK_RX_BYTES, gauge, NVLink bytes received per second.
+```
+
+and start the exporter with it:
+
+```bash
+docker run -d --gpus all --restart unless-stopped --cap-add SYS_ADMIN \
+  -p 9400:9400 --name dcgm-exporter \
+  -v $PWD/tensyr-counters.csv:/etc/dcgm-exporter/tensyr-counters.csv \
+  nvcr.io/nvidia/k8s/dcgm-exporter:latest -c 1000 -f /etc/dcgm-exporter/tensyr-counters.csv
+```
+
+## vLLM
+
+vLLM serves its metrics on the **same port as its API**, at `/metrics` (not `/v1`, which is the chat API). Nothing to switch on. Each model you run on its own port is one model in Tensyr:
+
+```bash
+vllm serve meta-llama/Llama-3.3-70B-Instruct --port 8001
+```
+
+→ URL `http://<server>:8001/metrics`, type **vLLM**. vLLM's `--api-key` protects only the `/v1` API, not `/metrics`, so you normally don't need a key in Tensyr.
+
+## SGLang
+
+Start SGLang with **`--enable-metrics`**; metrics are then at `/metrics` on its port (30000 by default):
+
+```bash
+python -m sglang.launch_server --model-path Qwen/Qwen3-32B --port 30000 --enable-metrics
+```
+
+→ URL `http://<server>:30000/metrics`, type **SGLang**.
+
+## TGI (Text Generation Inference)
+
+TGI publishes Prometheus metrics at `/metrics`. Use the port you mapped for TGI (8080 in Hugging Face's examples); recent versions can also serve them on a separate port set with `--prometheus-port`.
+
+→ URL `http://<server>:8080/metrics`, type **TGI**. TGI doesn't report time to first token or KV-cache use, so those show **—**.
+
+## llama.cpp
+
+Start `llama-server` with **`--metrics`**:
+
+```bash
+llama-server -m model.gguf --port 8080 --metrics
+```
+
+→ URL `http://<server>:8080/metrics`, type **llama.cpp**. llama.cpp reports token counters and busy/deferred requests, but no latency histograms.
+
+## Ollama
+
+Ollama has no metrics page. Tensyr reads which models are **loaded in memory** (`/api/ps`) — with their VRAM, size, quantization and context length — and how quickly Ollama answers.
+
+→ URL `http://<server>:11434`, type **Ollama**. By default Ollama only listens on `127.0.0.1`; to watch it from another PC, set `OLLAMA_HOST=0.0.0.0` on the server.
+
+## OpenAI-compatible servers (LM Studio, LocalAI, …)
+
+Tensyr reads the **model list** (`/v1/models`) and how quickly the server answers.
+
+→ URL `http://<server>:1234/v1` (LM Studio's default port), type **OpenAI-compatible**. If the server needs a key, enter it as the model's **API key**.
+
+## Firewall
+
+Allow your workstation to reach the ports — for example on Ubuntu with `ufw`:
+
+```bash
+sudo ufw allow from <your-workstation-ip> to any port 8000,9400 proto tcp
+```
+
+(add every model port you use).
+
+## API keys
+
+Each model has an optional **API key**, sent as `Authorization: Bearer <key>` to **that model's URL only** — never to the GPU exporter, never to another model, and never across a redirect to a different host. Use it when something in front of the server (a reverse proxy, an API gateway, or an OpenAI-compatible server with authentication) requires one.
+
+- Stored encrypted with Windows DPAPI (tied to your Windows user) and never written in plain text.
+- Never shown again after saving — the dialog only shows that a key is saved. Type a new key to replace it, or **Remove saved key**.
+- Settings warns if you pair a key with a plain `http://` URL to another machine, where the key would cross the network unencrypted.
+- **Test connection** says if a key is missing (*HTTP 401 — API key required*) or wrong (*API key rejected*).

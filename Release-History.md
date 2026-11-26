@@ -6,6 +6,9 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.7.3
+- **Peak tok/s over 15 minutes** under the live number on the Generation and Prompt tiles, on every model card and on the fleet tile — the highest rate that held for 3 readings in a row. Hover it to see when it was reached. The average still covers the last 5 minutes.
+
 ### 0.7.2
 - **Customize now works on the Server and Scoreboard tabs too**: show, hide and drag the server tiles, the cooling panel, each server chart, and every scoreboard section and record tile. **Reset to default** puts all tabs back.
 

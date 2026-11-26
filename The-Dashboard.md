@@ -109,6 +109,12 @@ For **Ollama** and **OpenAI-compatible** servers the card lists the models **loa
 
 Charts scroll continuously and show the last 2 minutes; tiles' sparklines show the last minute. Show, hide and reorder any of them with **Customize** — see [Customizing the dashboard](Customizing-the-Dashboard).
 
+## The 15-minute peak
+
+Under each tok/s number (machine tiles, model cards and the fleet tile), **peak** is the highest rate over the last 15 minutes that held for **3 readings in a row** — so a single one-second spike doesn't count. Hover it to see when it was reached. Just after Tensyr starts, the label shows how much time it covers so far.
+
+Because of the 3-reading rule, a number that has just jumped can be a little higher than the peak for a moment, until it has held.
+
 ## How the averages work
 
 The **avg** under tok/s is a **time-weighted average** over the recorded history — up to the last 5 minutes. The label says how much it covers (e.g. `41s` just after starting, then `5 min`).

@@ -12,18 +12,16 @@ Nothing needs to be installed on your PC besides Tensyr. On the servers, see [Co
 
 1. Go to the **[latest release](https://github.com/hpmnt/Tensyr/releases/latest)** and, under **Assets**, download `Tensyr-Setup-<version>.exe`.
    (You don't need the `.blockmap` or `latest.yml` files — they are used by Tensyr's automatic updates.)
-2. Run the installer. Read the license agreement and tick **I accept the license agreement**, then choose where to install Tensyr (it installs for your Windows user only, no administrator rights needed). The last page offers to **start Tensyr now**.
+2. Run it. Tensyr installs in a few seconds for your Windows user (no administrator rights needed, no pages to click through), adds a desktop and Start-menu shortcut, and opens. The installation folder also holds the license agreement (`EULA.txt`) and the open-source licenses (`THIRD-PARTY-NOTICES.txt`).
 
-   ![The installer's welcome page with the license agreement](images/installer-welcome.png)
-3. Tensyr adds a desktop and Start-menu shortcut. The installation folder also holds the license agreement (`EULA.txt`) and the open-source licenses (`THIRD-PARTY-NOTICES.txt`).
+   ![Installing Tensyr](images/installing.png)
 
-When Tensyr starts, a start-up screen shows while it loads its settings and connects to your servers; then the dashboard opens. The first time, it starts in **demo mode**.
+3. The first time, Tensyr shows its start-up screen and then a short **welcome wizard**: welcome, the license agreement, and whether to look around with demo data or connect your servers. See [Getting started](Getting-Started).
 
 ![Tensyr's start-up screen](images/splash.png)
 
 > **Windows SmartScreen:** if Windows shows *"Windows protected your PC"*, the installer is simply new and not yet widely downloaded. Click **More info → Run anyway** to continue — but only for an installer you downloaded from the official [Releases page](https://github.com/hpmnt/Tensyr/releases).
 
-Then open **Settings**, untick **Demo mode** and add your servers — see [Getting started](Getting-Started).
 
 ## Updates
 

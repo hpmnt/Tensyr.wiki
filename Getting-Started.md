@@ -1,5 +1,22 @@
 # Getting started
 
+## The welcome wizard
+
+The first time Tensyr starts, a short wizard walks you through:
+
+1. **Welcome** — what Tensyr does.
+2. **License agreement** — read it (scroll to the end) and tick **I accept**. **Decline** closes Tensyr.
+3. **Get started** — **Look around with demo data**, or **Connect my servers**, which opens Settings when you finish.
+4. **Done** — a few tips.
+
+You can run it again any time from **Settings › About & updates › Run setup again**.
+
+![The welcome wizard](images/setup-welcome.png)
+
+![The license agreement](images/setup-license.png)
+
+![Demo data or your own servers](images/setup-start.png)
+
 ## Look around in demo mode
 
 The first time Tensyr starts it is in **demo mode**: two simulated GPU servers with a few models each, including an Ollama box. Every couple of minutes a simulated server is overloaded — the queue grows, a GPU runs hot — so you can see alerts fire and clear. Nothing is sent anywhere.

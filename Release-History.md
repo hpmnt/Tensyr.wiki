@@ -6,6 +6,11 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.7.4
+- **Large cards**: Generation, Prompt and GPU power are big cards across the top of a machine, as tall as a GPU card (on the Overview: Fleet generation and Fleet power).
+- **Any card can be large**: in **Customize**, the **Large / Small** button on each tile switches it — on Live, the Overview, Server and the Scoreboard.
+- **Cards fill the page**: every row of cards stretches to the full width of the window.
+
 ### 0.7.3
 - **Peak tok/s over 15 minutes** under the live number on the Generation and Prompt tiles, on every model card and on the fleet tile — the highest rate that held for 3 readings in a row. Hover it to see when it was reached. The average still covers the last 5 minutes.
 

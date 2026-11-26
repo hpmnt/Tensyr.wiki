@@ -6,6 +6,9 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.7.5
+- **Fixed: the update window opened behind Settings.** It now appears on top of every page and window, so **Check now** in Settings shows the download and countdown straight away.
+
 ### 0.7.4
 - **Large cards**: Generation, Prompt and GPU power are big cards across the top of a machine, as tall as a GPU card (on the Overview: Fleet generation and Fleet power).
 - **Any card can be large**: in **Customize**, the **Large / Small** button on each tile switches it — on Live, the Overview, Server and the Scoreboard.

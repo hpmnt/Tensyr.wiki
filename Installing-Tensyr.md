@@ -13,7 +13,11 @@ Nothing needs to be installed on your PC besides Tensyr. On the servers, see [Co
 1. Go to the **[latest release](https://github.com/hpmnt/Tensyr/releases/latest)** and, under **Assets**, download `Tensyr-Setup-<version>.exe`.
    (You don't need the `.blockmap` or `latest.yml` files — they are used by Tensyr's automatic updates.)
 2. Run the installer. Read and accept the license agreement, and choose where to install Tensyr (it installs for your Windows user only, no administrator rights needed).
-3. Tensyr adds a desktop and Start-menu shortcut and starts in **demo mode**.
+3. Tensyr adds a desktop and Start-menu shortcut. The installation folder also holds the license agreement (`EULA.txt`) and the open-source licenses (`THIRD-PARTY-NOTICES.txt`).
+
+When Tensyr starts, a start-up screen shows while it loads its settings and connects to your servers; then the dashboard opens. The first time, it starts in **demo mode**.
+
+![Tensyr's start-up screen](images/splash.png)
 
 > **Windows SmartScreen:** if Windows shows *"Windows protected your PC"*, the installer is simply new and not yet widely downloaded. Click **More info → Run anyway** to continue — but only for an installer you downloaded from the official [Releases page](https://github.com/hpmnt/Tensyr/releases).
 

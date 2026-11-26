@@ -6,6 +6,12 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.4.1
+- **Fixed: Tensyr could open to an empty window** when a machine reported GPU power while its models were idle (0 tok/s). If anything ever goes wrong while drawing the dashboard again, Tensyr shows what happened with **Try again** instead of a blank window; monitoring and alerts keep running.
+- **A start-up screen**, like our other apps, shows while Tensyr loads its settings and connects to your servers, then hands over to the finished dashboard.
+- **The installer now matches FabKeep's**: the license agreement, the copyright, the license and third-party notices (`EULA.txt`, `THIRD-PARTY-NOTICES.txt`) in the installation folder, and a more reliable "is Tensyr still running?" check so silent updates can't hang.
+- The logo uses the new colours.
+
 ### 0.4.0
 - **Works with more LLM servers**: vLLM, SGLang, Hugging Face TGI, llama.cpp, Ollama and any OpenAI-compatible server (LM Studio, LocalAI …). Each model has a **Server type**; **Auto-detect** works it out from the URL, and **Test connection** says what it found. See [Connecting servers](Connecting-Servers).
 - **Customize the dashboard**: click **Customize** to show or hide any tile, card section or chart, and drag them into the order you want. **Compact GPU cards** fits many GPUs on one screen; **Reset to default** puts everything back. See [Customizing the dashboard](Customizing-the-Dashboard).

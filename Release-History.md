@@ -6,6 +6,10 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.4.2
+- **A dark installer** in Tensyr's colours: a welcome page with the license agreement, the install folder, the progress bar and a last page with **Start Tensyr now**, with a dark title bar and buttons. Uninstalling is dark too.
+- **The update window works like FabKeep's**: it shows while the new version downloads (with **Hide**), then counts down from 10 and restarts into the new version. **Restart now** does it straight away; **Later** installs it the next time you close Tensyr.
+
 ### 0.4.1
 - **Fixed: Tensyr could open to an empty window** when a machine reported GPU power while its models were idle (0 tok/s). If anything ever goes wrong while drawing the dashboard again, Tensyr shows what happened with **Try again** instead of a blank window; monitoring and alerts keep running.
 - **A start-up screen**, like our other apps, shows while Tensyr loads its settings and connects to your servers, then hands over to the finished dashboard.

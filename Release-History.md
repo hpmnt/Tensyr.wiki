@@ -6,6 +6,11 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.6.0
+- **Scoreboard**: switch any machine (or the Overview) from **Live** to **Scoreboard** to see the record for each stat — peak tok/s, the best single model, the longest queue, the fullest KV cache, the worst latency, the hottest GPU, the highest power, the longest stretch without an alert and more — with what set it and when. See [The scoreboard](Scoreboard).
+- Pick **Today**, **This week** or **All time**; **Reset** clears a board. A new record flashes when it's set.
+- Records are kept in the background and saved, so they survive restarts and updates. A value counts once it has held for 3 readings.
+
 ### 0.5.0
 - **One-click install**: the setup file installs Tensyr in a few seconds with no pages to click through, then opens it.
 - **A welcome wizard** in Tensyr's own style on first start: welcome, the license agreement, then **look around with demo data** or **connect my servers** (which opens Settings). Run it again any time from **Settings › About & updates › Run setup again**.

@@ -5,6 +5,7 @@
 - [Getting started](Getting-Started)
 - [Connecting servers](Connecting-Servers)
 - [The dashboard](The-Dashboard)
+- [The scoreboard](Scoreboard)
 - [Customizing the dashboard](Customizing-the-Dashboard)
 - [Alerts](Alerts)
 - [FAQ and troubleshooting](FAQ-and-Troubleshooting)

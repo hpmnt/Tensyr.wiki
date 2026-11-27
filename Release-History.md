@@ -4,6 +4,14 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ---
 
+## November 27 — up to date and locked down
+
+### 0.9.0
+- **Electron 45**: Tensyr now runs on the current, supported version of Electron (it was on 33, which no longer gets security fixes), with the latest Chromium and Node.js security fixes.
+- **Tighter security**: the dashboard runs in Chromium's sandbox and is served from a private `app://` address instead of local files. Links only open Tensyr's own help pages and issue tracker, the window can't be sent to another page, and the app refuses camera, microphone, location and download requests it never needs.
+- **Harder to tamper with**: Tensyr can't be started as a plain Node.js program or debugged from the command line, and checks its own files on every start.
+- All build tools are updated, and the dependency audit reports no known vulnerabilities. Nothing changes in how Tensyr looks or works.
+
 ## November 26 — more servers, more metrics, your layout
 
 ### 0.8.0

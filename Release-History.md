@@ -6,6 +6,9 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 27 — up to date and locked down
 
+### 0.9.1
+- **Fixed: the 15-minute peak on the Live tab could be higher than the scoreboard's record.** On a machine with several models, a one-second burst was counted once per model, so it looked like it had held for 3 readings. The peak now counts each polling round once, like the scoreboard, so the two agree. The scoreboard itself was right and keeps its records.
+
 ### 0.9.0
 - **Electron 45**: Tensyr now runs on the current, supported version of Electron (it was on 33, which no longer gets security fixes), with the latest Chromium and Node.js security fixes.
 - **Tighter security**: the dashboard runs in Chromium's sandbox and is served from a private `app://` address instead of local files. Links only open Tensyr's own help pages and issue tracker, the window can't be sent to another page, and the app refuses camera, microphone, location and download requests it never needs.

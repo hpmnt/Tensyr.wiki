@@ -118,6 +118,39 @@ In Tensyr, choose **IPMI exporter** and enter `http://<server>:9290/metrics`.
 
 Inlet and exhaust are found by the sensor names controllers use (*Inlet*, *Ambient*, *Intake*, *Exhaust*, *Outlet* …). Hardware sensors are read every 10 seconds; management controllers answer slowly, and that is plenty for temperatures and fans.
 
+## File browser: SSH (read only)
+
+Click the **Disks** card on a machine's **Server** tab to browse its disks. Tensyr connects over **SFTP** (part of SSH — nothing to install) and only *lists* folders: it never writes, renames, deletes or downloads.
+
+Use a **dedicated, read-only user**, so the server's own permissions decide what Tensyr can see:
+
+```bash
+sudo adduser --disabled-password --gecos "" tensyr     # no sudo rights, no password login yet
+sudo usermod -aG adm tensyr                            # optional: lets it read /var/log
+```
+
+Then give it a login — preferably a key. On your PC (PowerShell):
+
+```powershell
+ssh-keygen -t ed25519 -f $env:USERPROFILE\.ssh\tensyr -N '""'
+type $env:USERPROFILE\.ssh\tensyr.pub
+```
+
+and on the server, put that one line into the user's authorized keys:
+
+```bash
+sudo -u tensyr mkdir -p ~tensyr/.ssh && sudo -u tensyr tee -a ~tensyr/.ssh/authorized_keys   # paste the line, then Ctrl+D
+sudo chmod 700 ~tensyr/.ssh && sudo chmod 600 ~tensyr/.ssh/authorized_keys
+```
+
+(Or set a password with `sudo passwd tensyr` and use that instead of a key.)
+
+In Tensyr, under the machine's **Server health**: leave the **address** blank to use the node_exporter host, enter user `tensyr`, the private key file (`C:\Users\<you>\.ssh\tensyr`) or the password, and press **Test server health and SSH**.
+
+- The password or key passphrase is stored encrypted with Windows (DPAPI).
+- The server's **SSH host key** is trusted the first time Tensyr browses and checked every time after; if it changes, browsing stops with a warning. After reinstalling the server, press **Trust new host key**.
+- **Folder sizes** runs `du` on the folder you're looking at (the only command Tensyr ever runs); on a large folder it can take a while.
+
 ## vLLM
 
 vLLM serves its metrics on the **same port as its API**, at `/metrics` (not `/v1`, which is the chat API). Nothing to switch on. Each model you run on its own port is one model in Tensyr:

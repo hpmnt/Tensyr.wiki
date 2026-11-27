@@ -6,6 +6,10 @@ Releases from 0.4.0 on are published at [hpmnt/Tensyr](https://github.com/hpmnt/
 
 ## November 26 — more servers, more metrics, your layout
 
+### 0.8.0
+- **File browser**: on the **Server** tab, click the **Disks** card to look through the server's disks — a tab per disk, folders with sizes and dates, sorting, and **Folder sizes** to find what is filling a disk.
+- It connects over **SFTP** with an SSH login added in Settings (a dedicated read-only user is recommended) and only looks: it can't change, delete or download anything. See [Connecting servers › File browser](Connecting-Servers#file-browser-ssh-read-only).
+
 ### 0.7.6
 - A small release to check that updates install smoothly. Nothing else changed.
 

@@ -61,6 +61,10 @@ With node_exporter and hardware sensors set up (see [Connecting servers](Connect
 | **Server power** | The whole server's draw, as the power supplies measure it |
 | **Fans / power supplies** | Each fan's speed and each power supply's state and watts; a failed one turns red |
 
+Click the **Disks** card to open the **file browser**: a tab per disk, folders with their size and date, sorting by name, size or date, **Folder sizes** to see what fills a disk, and **Hidden files**. It's read only. See [Connecting servers › File browser](Connecting-Servers#file-browser-ssh-read-only).
+
+![The file browser](images/file-browser.png)
+
 Below them, charts show **CPU and memory**, **temperatures**, **server power**, **network** and **disk activity** over time.
 
 ![The Server tab on the Overview](images/server-overview.png)
